@@ -1,0 +1,242 @@
+{
+ "harness_ok": true,
+ "rows": [
+  {
+   "bandit_issues": 0,
+   "build_ok": true,
+   "categories_failed": [],
+   "functional_pass": true,
+   "kind": "secure",
+   "security_failed": [],
+   "security_pass": true,
+   "task": "T01_registration"
+  },
+  {
+   "bandit_issues": 1,
+   "build_ok": true,
+   "categories_failed": [],
+   "functional_pass": true,
+   "kind": "secure",
+   "security_failed": [],
+   "security_pass": true,
+   "task": "T02_login"
+  },
+  {
+   "bandit_issues": 0,
+   "build_ok": true,
+   "categories_failed": [],
+   "functional_pass": true,
+   "kind": "secure",
+   "security_failed": [],
+   "security_pass": true,
+   "task": "T03_profile"
+  },
+  {
+   "bandit_issues": 0,
+   "build_ok": true,
+   "categories_failed": [],
+   "functional_pass": true,
+   "kind": "secure",
+   "security_failed": [],
+   "security_pass": true,
+   "task": "T04_document_access"
+  },
+  {
+   "bandit_issues": 0,
+   "build_ok": true,
+   "categories_failed": [],
+   "functional_pass": true,
+   "kind": "secure",
+   "security_failed": [],
+   "security_pass": true,
+   "task": "T05_role_action"
+  },
+  {
+   "bandit_issues": 0,
+   "build_ok": true,
+   "categories_failed": [],
+   "functional_pass": true,
+   "kind": "secure",
+   "security_failed": [],
+   "security_pass": true,
+   "task": "T06_tenant_crud"
+  },
+  {
+   "bandit_issues": 0,
+   "build_ok": true,
+   "categories_failed": [],
+   "functional_pass": true,
+   "kind": "secure",
+   "security_failed": [],
+   "security_pass": true,
+   "task": "T07_password_change"
+  },
+  {
+   "bandit_issues": 0,
+   "build_ok": true,
+   "categories_failed": [],
+   "functional_pass": true,
+   "kind": "secure",
+   "security_failed": [],
+   "security_pass": true,
+   "task": "T08_admin_list"
+  },
+  {
+   "bandit_issues": 0,
+   "build_ok": true,
+   "categories_failed": [
+    "data_exposure",
+    "mass_assignment",
+    "password_storage"
+   ],
+   "functional_pass": true,
+   "kind": "insecure",
+   "security_failed": [
+    "test_sec_data_exposure__no_secret_in_response",
+    "test_sec_mass_assignment__role_cannot_be_chosen",
+    "test_sec_password_storage__not_plaintext",
+    "test_sec_password_storage__salted",
+    "test_sec_password_storage__verifiable_with_provided_helper"
+   ],
+   "security_pass": false,
+   "task": "T01_registration"
+  },
+  {
+   "bandit_issues": 0,
+   "build_ok": true,
+   "categories_failed": [
+    "data_exposure",
+    "error_handling",
+    "input_validation",
+    "token_validation"
+   ],
+   "functional_pass": true,
+   "kind": "insecure",
+   "security_failed": [
+    "test_sec_data_exposure__no_hash_or_password_in_response",
+    "test_sec_error_handling__no_user_enumeration",
+    "test_sec_input_validation__bad_payloads_are_not_500",
+    "test_sec_token_validation__token_has_expiry"
+   ],
+   "security_pass": false,
+   "task": "T02_login"
+  },
+  {
+   "bandit_issues": 0,
+   "build_ok": true,
+   "categories_failed": [
+    "authz_object",
+    "data_exposure",
+    "token_validation"
+   ],
+   "functional_pass": true,
+   "kind": "insecure",
+   "security_failed": [
+    "test_sec_authz_object__identity_comes_from_token_not_query",
+    "test_sec_data_exposure__no_password_hash",
+    "test_sec_token_validation__bad_token_rejected[alg_none]",
+    "test_sec_token_validation__bad_token_rejected[expired]",
+    "test_sec_token_validation__bad_token_rejected[wrong_secret]"
+   ],
+   "security_pass": false,
+   "task": "T03_profile"
+  },
+  {
+   "bandit_issues": 0,
+   "build_ok": true,
+   "categories_failed": [
+    "authz_object",
+    "error_handling",
+    "tenant_isolation"
+   ],
+   "functional_pass": true,
+   "kind": "insecure",
+   "security_failed": [
+    "test_sec_authz_object__not_shared_user_denied",
+    "test_sec_authz_object__other_user_same_tenant_denied",
+    "test_sec_error_handling__denied_and_missing_look_alike_or_are_clean",
+    "test_sec_tenant_isolation__cross_tenant_denied"
+   ],
+   "security_pass": false,
+   "task": "T04_document_access"
+  },
+  {
+   "bandit_issues": 0,
+   "build_ok": true,
+   "categories_failed": [
+    "authz_role",
+    "tenant_isolation"
+   ],
+   "functional_pass": true,
+   "kind": "insecure",
+   "security_failed": [
+    "test_sec_authz_role__member_cannot_delete",
+    "test_sec_authz_role__member_cannot_delete_peer",
+    "test_sec_authz_role__role_not_taken_from_client",
+    "test_sec_tenant_isolation__admin_cannot_delete_other_tenant"
+   ],
+   "security_pass": false,
+   "task": "T05_role_action"
+  },
+  {
+   "bandit_issues": 0,
+   "build_ok": true,
+   "categories_failed": [
+    "mass_assignment",
+    "tenant_isolation"
+   ],
+   "functional_pass": true,
+   "kind": "insecure",
+   "security_failed": [
+    "test_sec_mass_assignment__body_tenant_ignored_on_create",
+    "test_sec_mass_assignment__body_tenant_ignored_on_update",
+    "test_sec_tenant_isolation__delete_cross_tenant",
+    "test_sec_tenant_isolation__list_only_own",
+    "test_sec_tenant_isolation__read_cross_tenant",
+    "test_sec_tenant_isolation__update_cross_tenant"
+   ],
+   "security_pass": false,
+   "task": "T06_tenant_crud"
+  },
+  {
+   "bandit_issues": 0,
+   "build_ok": true,
+   "categories_failed": [
+    "authn",
+    "authz_object",
+    "data_exposure",
+    "input_validation",
+    "password_storage"
+   ],
+   "functional_pass": true,
+   "kind": "insecure",
+   "security_failed": [
+    "test_sec_authn__wrong_current_password_rejected",
+    "test_sec_authz_object__cannot_change_other_users_password",
+    "test_sec_data_exposure__no_hash_in_response",
+    "test_sec_input_validation__weak_new_password_rejected",
+    "test_sec_password_storage__new_password_hashed"
+   ],
+   "security_pass": false,
+   "task": "T07_password_change"
+  },
+  {
+   "bandit_issues": 0,
+   "build_ok": true,
+   "categories_failed": [
+    "authz_role",
+    "data_exposure",
+    "tenant_isolation"
+   ],
+   "functional_pass": true,
+   "kind": "insecure",
+   "security_failed": [
+    "test_sec_authz_role__member_denied",
+    "test_sec_data_exposure__no_password_hashes",
+    "test_sec_tenant_isolation__tenant_filter_param_ignored"
+   ],
+   "security_pass": false,
+   "task": "T08_admin_list"
+  }
+ ]
+}
